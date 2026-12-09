@@ -38,7 +38,7 @@ runs:
       if: ${{ inputs.use-latex == 'true' }}
       shell: bash
       run: |
-        sudo apt-get install --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra
+        sudo apt-get install --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra cm-super
 
     - name: "Enable/disable PDF output"
       if: ${{ inputs.use-latex != 'true' }}
