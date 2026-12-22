@@ -101,13 +101,15 @@ runs:
       # It ignores the warning LaTeX produces when labels may have changed.
       # As discussed in https://github.com/BNasmith/alco/issues/24, the LaTeX
       # label warnings are sometimes false positives. Moreover, GAPDoc can
-      # identify these issues, hence we ignore the ones from LaTeX.
+      # identify these issues, hence we ignore the ones from LaTeX, as well as
+      # the headline which GAPDoc prints before the list of LaTeX warnings.
       run: |
         if grep -q -i -e "there were latex errors" $RUNNER_TEMP/output.log; then
           echo "::error::LaTeX errors were found when building the documentation!"
           exit 1
         fi
-        if grep -i -e "warning\b" $RUNNER_TEMP/output.log | grep -qiv "LaTeX Warning: Label(s) may have changed."; then
+        if grep -i -e "warning\b" $RUNNER_TEMP/output.log |
+           grep -qiv -e "LaTeX Warning: Label(s) may have changed." -e "#W WARNING: There were LaTeX Warnings:"; then
           echo "::error::Warnings were found when building the documentation!"
           grep -i -e "warning\b" $RUNNER_TEMP/output.log
           exit 1
